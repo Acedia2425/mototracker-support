@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Únete a la crew — MotoTracker</title>
+<meta property="og:title" content="Te invitaron a una crew de MotoTracker">
+<meta property="og:description" content="Descarga MotoTracker y únete a la crew para conquistar territorios juntos.">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --surface1: #16191d;
+    --surface2: #1f2328;
+    --text-primary: #f5f7f8;
+    --text-secondary: #9aa4ab;
+    --accent: #00e5a0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px;
+  }
+  main { max-width: 480px; width: 100%; }
+  .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+  .logo-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.35), rgba(0,229,160,0.05) 70%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 26px; height: 26px; fill: var(--accent); }
+  .logo-text { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+  h1 { font-size: 26px; font-weight: 800; margin: 0 0 8px; line-height: 1.25; }
+  .subtitle { color: var(--text-secondary); font-size: 15px; line-height: 1.5; margin: 0 0 24px; }
+  .card {
+    background: var(--surface1); border: 1px solid var(--surface2);
+    border-radius: 16px; padding: 24px; margin-bottom: 16px;
+  }
+  .card h2 { font-size: 16px; margin: 0 0 8px; }
+  .card p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
+  .card p:last-child { margin-bottom: 0; }
+  .tag {
+    display: inline-block; font-weight: 800; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 8px; padding: 2px 8px; margin-right: 6px;
+  }
+  .buttons { display: flex; flex-direction: column; gap: 10px; }
+  .button {
+    display: block; text-align: center; border: 0; cursor: pointer;
+    background: var(--accent); color: #06110d; font-weight: 700; font-size: 15px;
+    text-decoration: none; padding: 14px 18px; border-radius: 999px; font-family: inherit;
+  }
+  .button.secondary { background: var(--surface2); color: var(--text-primary); }
+  .code-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 24px; font-weight: 800; letter-spacing: 3px; color: var(--text-primary);
+  }
+  .copy {
+    background: none; border: 1px solid var(--surface2); color: var(--accent);
+    border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .hidden { display: none; }
+  footer { margin-top: 32px; color: var(--text-secondary); font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"/></svg>
+    </div>
+    <div class="logo-text">MotoTracker</div>
+  </div>
+
+  <div id="invite">
+    <h1 id="title">Te invitaron a una crew</h1>
+    <p class="subtitle">Únete en MotoTracker para sumar kilómetros juntos y conquistar territorios en el Tracker Club.</p>
+
+    <div class="card">
+      <div class="buttons">
+        <a class="button" id="open" href="#">Abrir en la app</a>
+        <a class="button secondary" id="store" href="#">Descargar MotoTracker</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>¿Ya instalaste la app?</h2>
+      <p>Si al abrirla no aparece la invitación, entra a Tracker Club → Crew → «Unirme con un código» y escribe este código:</p>
+      <div class="code-row">
+        <span class="code" id="code"></span>
+        <button class="copy" id="copy" type="button">Copiar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="invalid" class="hidden">
+    <h1>Este link no es válido</h1>
+    <p class="subtitle">Pídele a quien te invitó que te mande uno nuevo desde la app.</p>
+  </div>
+
+  <footer>MotoTracker · Hecho por riders, para riders</footer>
+</main>
+<script>
+(function () {
+  var PACKAGE = "cl.rider.mototracker";
+  var APP_STORE = "https://apps.apple.com/app/id6798722573";
+  var params = new URLSearchParams(location.search);
+  var code = (params.get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length !== 8) {
+    document.getElementById("invite").classList.add("hidden");
+    document.getElementById("invalid").classList.remove("hidden");
+    return;
+  }
+  var tag = (params.get("t") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
+  var name = (params.get("n") || "").slice(0, 24);
+  if (tag || name) {
+    var title = document.getElementById("title");
+    title.textContent = "Te invitaron a ";
+    if (tag) {
+      var chip = document.createElement("span");
+      chip.className = "tag";
+      chip.textContent = tag;
+      title.appendChild(chip);
+    }
+    title.appendChild(document.createTextNode(name || "una crew"));
+  }
+  document.getElementById("code").textContent = code;
+
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  // Play pasa el referrer a la app recien instalada: asi se une sin escribir el codigo.
+  var play = "https://play.google.com/store/apps/details?id=" + PACKAGE + "&referrer=" + encodeURIComponent("crew=" + code);
+  var scheme = "mototracker://crew?c=" + code;
+  var intent = "intent://crew?c=" + code + "#Intent;scheme=mototracker;package=" + PACKAGE +
+    ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+
+  var open = document.getElementById("open");
+  var store = document.getElementById("store");
+  if (android) {
+    open.href = intent;
+    store.href = play;
+    store.textContent = "Descargar en Google Play";
+  } else if (ios) {
+    open.href = scheme;
+    store.href = APP_STORE;
+    store.textContent = "Descargar en la App Store";
+  } else {
+    open.classList.add("hidden");
+    store.href = play;
+    store.textContent = "Ver en Google Play";
+    var apple = document.createElement("a");
+    apple.className = "button secondary";
+    apple.href = APP_STORE;
+    apple.textContent = "Ver en la App Store";
+    store.parentNode.appendChild(apple);
+  }
+
+  function copyCode() {
+    if (navigator.clipboard) navigator.clipboard.writeText(code).catch(function () {});
+  }
+  var copy = document.getElementById("copy");
+  copy.addEventListener("click", function () {
+    copyCode();
+    copy.textContent = "Copiado";
+  });
+  // En iOS no hay forma de pasar el codigo por la instalacion: se copia para pegarlo en la app.
+  store.addEventListener("click", copyCode);
+
+  // Android: intent:// abre la app si esta instalada y si no, Google Play con el referrer.
+  // En iOS no se intenta solo: Safari muestra un error si la app no esta instalada.
+  if (android) location.href = intent;
+})();
+</script>
+</body>
+</html>
