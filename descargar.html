@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descargar MotoTracker</title>
+<meta name="description" content="Registra tus viajes en moto, navega, sal en rodada con tus amigos y conquista territorios con tu crew. Gratis en iPhone y Android.">
+<meta property="og:title" content="Descarga MotoTracker">
+<meta property="og:description" content="Registra tus viajes en moto, sal en rodada con tus amigos y conquista territorios con tu crew. Gratis en iPhone y Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://acedia2425.github.io/mototracker-support/descargar.html">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --surface1: #16191d;
+    --surface2: #1f2328;
+    --text-primary: #f5f7f8;
+    --text-secondary: #9aa4ab;
+    --accent: #00e5a0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px;
+  }
+  main { max-width: 480px; width: 100%; }
+  .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+  .logo-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.35), rgba(0,229,160,0.05) 70%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 26px; height: 26px; fill: var(--accent); }
+  .logo-text { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+  h1 { font-size: 28px; font-weight: 800; margin: 0 0 8px; line-height: 1.2; }
+  .subtitle { color: var(--text-secondary); font-size: 15px; line-height: 1.5; margin: 0 0 24px; }
+  .card {
+    background: var(--surface1); border: 1px solid var(--surface2);
+    border-radius: 16px; padding: 24px; margin-bottom: 16px;
+  }
+  .buttons { display: flex; flex-direction: column; gap: 10px; }
+  .button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; text-decoration: none; border-radius: 999px; padding: 12px 18px;
+    background: var(--surface2); color: var(--text-primary); font-family: inherit;
+  }
+  .button.primary { background: var(--accent); color: #06110d; }
+  .button small { font-size: 12px; font-weight: 600; opacity: 0.75; }
+  .button strong { font-size: 16px; font-weight: 800; }
+  .note { color: var(--text-secondary); font-size: 13px; text-align: center; margin: 14px 0 0; }
+  ul.features { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .features li { display: flex; gap: 12px; align-items: flex-start; }
+  .features .dot {
+    flex: none; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); margin-top: 7px;
+  }
+  .features b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .features span { color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+  footer { margin-top: 32px; color: var(--text-secondary); font-size: 12px; text-align: center; }
+  footer a { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"/></svg>
+    </div>
+    <div class="logo-text">MotoTracker</div>
+  </div>
+
+  <h1>Descarga MotoTracker</h1>
+  <p class="subtitle">La app para riders: registra tus viajes, sal en rodada con tus amigos y conquista territorios con tu crew.</p>
+
+  <div class="card">
+    <!-- El orden se ajusta al teléfono: el botón de su tienda va primero y en verde. -->
+    <div class="buttons" id="buttons">
+      <a class="button primary" id="ios" href="https://apps.apple.com/app/id6798722573">
+        <small>Para iPhone</small>
+        <strong>Descargar en la App Store</strong>
+      </a>
+      <a class="button primary" id="android" href="https://play.google.com/store/apps/details?id=cl.rider.mototracker">
+        <small>Para Android</small>
+        <strong>Descargar en Google Play</strong>
+      </a>
+    </div>
+    <p class="note">Gratis. Tracker Club es opcional.</p>
+  </div>
+
+  <div class="card">
+    <ul class="features">
+      <li><i class="dot"></i><div><b>Tus viajes, solos</b><span>Detecta cuando sales en moto y guarda la ruta, los kilómetros y la velocidad.</span></div></li>
+      <li><i class="dot"></i><div><b>Navegación para moto</b><span>Planifica rutas y recibe avisos en el camino.</span></div></li>
+      <li><i class="dot"></i><div><b>Rodadas en grupo</b><span>Comparte tu ubicación con tus amigos mientras ruedan juntos.</span></div></li>
+      <li><i class="dot"></i><div><b>Tracker Club</b><span>Únete a una crew y conquisten las zonas de tu ciudad kilómetro a kilómetro.</span></div></li>
+    </ul>
+  </div>
+
+  <footer>
+    MotoTracker · Hecho por riders, para riders<br>
+    <a href="index.html">Soporte</a> · <a href="privacy.html">Privacidad</a> · <a href="terms.html">Términos</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!android && !ios) return; // Computador: los dos botones iguales.
+  var mine = document.getElementById(android ? "android" : "ios");
+  var other = document.getElementById(android ? "ios" : "android");
+  other.classList.remove("primary");
+  mine.parentNode.insertBefore(mine, mine.parentNode.firstChild);
+})();
+</script>
+</body>
+</html>
